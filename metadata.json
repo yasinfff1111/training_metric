@@ -1,0 +1,8 @@
+{
+  "name": "Metric Platform",
+  "description": "An AI-native video infrastructure platform designed for semantic understanding, interaction, and long-term knowledge retention, prioritizing depth over engagement.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
