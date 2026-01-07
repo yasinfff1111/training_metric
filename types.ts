@@ -15,14 +15,21 @@ export interface VideoAsset {
   thumbnail: string;
   duration: number;
   concepts: Concept[];
-  knowledgeGraphNodes: any[];
+  status: 'active' | 'archived' | 'processing';
+  semanticDensity: number; // percentage 0-100
+  lastUpdate: string;
 }
 
 export enum AppRoute {
   LANDING = 'landing',
-  DISCOVER = 'discover',
-  WATCH = 'watch',
   STUDIO = 'studio'
+}
+
+export enum StudioView {
+  NODES = 'nodes', // Content Library
+  ANALYTICS = 'analytics', // Dashboard
+  PLAYER = 'player', // Intelligence Interaction
+  GRAPH = 'graph' // Infrastructure/Settings
 }
 
 export interface AIResponse {
