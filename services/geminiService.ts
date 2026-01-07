@@ -1,7 +1,8 @@
 
 import { GoogleGenAI, Type } from "@google/genai";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
+// Use process.env.API_KEY directly as per guidelines
+const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
 export const getSemanticInsights = async (query: string, context: string) => {
   try {
@@ -32,7 +33,9 @@ export const getSemanticInsights = async (query: string, context: string) => {
       }
     });
 
-    return JSON.parse(response.text);
+    // Access the .text property directly and trim whitespace before parsing
+    const jsonStr = response.text.trim();
+    return JSON.parse(jsonStr);
   } catch (error) {
     console.error("Gemini Error:", error);
     return { insight: "Unable to process semantic request at this time.", references: [] };

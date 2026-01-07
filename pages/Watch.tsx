@@ -26,37 +26,39 @@ export const Watch: React.FC<WatchProps> = ({ video }) => {
   const activeConcept = video.concepts.find(c => currentTime >= c.startTime && currentTime <= c.endTime);
 
   return (
-    <div className="flex flex-col lg:flex-row gap-10 animate-in fade-in duration-700 h-full">
-      {/* Media Engine */}
-      <div className="flex-grow space-y-8 lg:max-w-[65%]">
-        <div className="relative aspect-video bg-[#000] rounded-[2.5rem] overflow-hidden shadow-2xl border border-white/5 group">
+    <div className="flex flex-col lg:flex-row gap-12 animate-in fade-in duration-1000">
+      {/* Primary Intelligence Stream */}
+      <div className="flex-grow space-y-10 lg:max-w-[68%]">
+        <div className="relative aspect-video bg-black rounded-[3rem] overflow-hidden shadow-2xl border border-white/5 group">
           <img 
             src={video.thumbnail} 
-            className={`w-full h-full object-cover transition-all duration-1000 ${isPlaying ? 'opacity-20 scale-110' : 'opacity-60 scale-100'}`}
+            className={`w-full h-full object-cover transition-all duration-1500 ${isPlaying ? 'opacity-20 scale-110 blur-sm' : 'opacity-70 scale-100'}`}
             alt="Intelligence Stream"
           />
           
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
 
-          {/* Controls Overlay */}
-          <div className="absolute inset-0 flex flex-col justify-between p-8">
+          <div className="absolute inset-0 flex flex-col justify-between p-12">
             <div className="flex justify-between items-start">
-               <div className="bg-indigo-500/80 backdrop-blur-md px-4 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-[0.2em] flex items-center gap-2">
-                 <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />
+               <div className="bg-indigo-500/70 backdrop-blur-xl px-5 py-2 rounded-full text-[10px] font-bold uppercase tracking-[0.3em] flex items-center gap-3 border border-white/10 shadow-2xl">
+                 <span className="w-2 h-2 bg-white rounded-full animate-pulse" />
                  Neural Verification Active
                </div>
-               <button className="text-white/20 hover:text-white transition-colors">◪ Fullscreen</button>
+               <div className="flex gap-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <button className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center hover:bg-white/20 transition-all">◪</button>
+                  <button className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center hover:bg-white/20 transition-all">⚙</button>
+               </div>
             </div>
 
-            <div className="space-y-6">
-              <div className="flex items-center gap-6">
+            <div className="space-y-8">
+              <div className="flex items-center gap-8">
                 <button 
                   onClick={() => setIsPlaying(!isPlaying)} 
-                  className="w-14 h-14 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md flex items-center justify-center transition-all border border-white/10"
+                  className="w-16 h-16 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-xl flex items-center justify-center transition-all border border-white/10 shadow-2xl scale-110"
                 >
-                  {isPlaying ? 'Ⅱ' : '▶'}
+                  <span className="text-2xl ml-1">{isPlaying ? 'Ⅱ' : '▶'}</span>
                 </button>
-                <div className="flex-grow">
+                <div className="flex-grow pt-2">
                   <SemanticTimeline 
                     duration={video.duration}
                     currentTime={currentTime}
@@ -64,7 +66,7 @@ export const Watch: React.FC<WatchProps> = ({ video }) => {
                     onSeek={setCurrentTime}
                   />
                 </div>
-                <div className="text-[10px] font-mono text-white/50 w-20 text-right">
+                <div className="text-[11px] font-mono text-white/50 w-24 text-right tracking-widest">
                   {Math.floor(currentTime / 60)}:{(currentTime % 60).toString().padStart(2, '0')}
                 </div>
               </div>
@@ -72,79 +74,92 @@ export const Watch: React.FC<WatchProps> = ({ video }) => {
           </div>
         </div>
 
-        {/* Metadata Details */}
-        <div className="space-y-6">
-          <div className="flex justify-between items-start">
+        {/* Semantic Identity & Description */}
+        <div className="space-y-8 px-4">
+          <div className="flex justify-between items-start gap-8">
             <div className="space-y-4">
-              <h1 className="text-4xl font-serif leading-tight max-w-2xl">{video.title}</h1>
-              <div className="flex gap-4">
-                <div className="flex items-center gap-2">
-                  <div className="w-6 h-6 rounded-full bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-[8px] font-bold">A</div>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-white/40">{video.creator}</span>
+              <h1 className="text-5xl font-serif font-bold leading-tight max-w-3xl tracking-tight">{video.title}</h1>
+              <div className="flex items-center gap-6">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-xs font-bold text-indigo-400">T</div>
+                  <span className="text-xs font-bold uppercase tracking-widest text-white/50">{video.creator}</span>
                 </div>
-                <div className="h-4 w-px bg-white/5 self-center" />
-                <span className="text-[10px] font-mono text-white/20 self-center">ID: {video.id}</span>
+                <div className="h-5 w-px bg-white/10" />
+                <span className="text-[10px] font-mono text-white/20">ASSET_REF: {video.id}</span>
               </div>
             </div>
-            <div className="flex gap-2">
-              <button className="px-5 py-2.5 bg-white/5 hover:bg-white/10 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all">Export Segment</button>
-              <button onClick={() => setIsCopilotOpen(true)} className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all">Invoke Copilot</button>
+            <div className="flex gap-3 pt-2">
+              <button className="px-6 py-3 bg-white/5 hover:bg-white/10 rounded-2xl text-[10px] font-bold uppercase tracking-widest transition-all border border-white/5">Export Index</button>
+              <button onClick={() => setIsCopilotOpen(true)} className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 rounded-2xl text-[10px] font-bold uppercase tracking-widest transition-all shadow-xl shadow-indigo-600/20">Invoke Copilot</button>
             </div>
           </div>
 
-          <div className="p-8 bg-white/5 border border-white/5 rounded-3xl space-y-4">
-             <div className="text-[10px] uppercase tracking-widest text-indigo-400 font-bold">Semantic Snapshot</div>
-             <h2 className="text-2xl font-serif italic text-white/90">{activeConcept?.label || 'General Environment'}</h2>
-             <p className="text-sm text-white/40 leading-relaxed font-light">
-               {activeConcept?.description || 'Establishing base-layer parameters for modular knowledge distribution. This segment contains high-density relational logic currently under verification by the local node.'}
+          <div className="p-10 bg-white/[0.03] border border-white/5 rounded-[3rem] space-y-6 shadow-2xl backdrop-blur-sm">
+             <div className="flex justify-between items-center border-b border-white/5 pb-4">
+               <span className="text-[10px] uppercase tracking-[0.3em] text-indigo-400 font-bold">Semantic Snapshot</span>
+               <span className="text-[10px] font-mono text-white/20">STRENGTH: {video.semanticDensity}%</span>
+             </div>
+             <h2 className="text-3xl font-serif italic text-white/90 leading-none">{activeConcept?.label || 'General Context'}</h2>
+             <p className="text-lg text-white/40 leading-relaxed font-light max-w-4xl">
+               {activeConcept?.description || 'Metric platform is currently parsing multimodal input to generate real-time semantic embeddings. This segment acts as the architectural foundation for the current knowledge node.'}
              </p>
           </div>
         </div>
       </div>
 
-      {/* Intelligence Sidebar */}
-      <div className="lg:w-96 space-y-8 flex flex-col">
-        {/* Logic Feed */}
-        <div className="bg-white/[0.03] border border-white/5 rounded-[2.5rem] p-6 flex flex-col flex-grow min-h-[400px]">
-          <div className="flex justify-between items-center mb-6">
-            <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">Knowledge Feed</h3>
-            <span className="text-[9px] font-mono text-green-500/50 uppercase">Synched</span>
+      {/* Side Intelligence Column */}
+      <div className="lg:w-[32%] space-y-10 flex flex-col h-full">
+        {/* Real-time Knowledge Feed */}
+        <div className="bg-white/[0.02] border border-white/5 rounded-[3rem] p-10 flex flex-col flex-grow min-h-[500px] shadow-2xl">
+          <div className="flex justify-between items-center mb-10">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.4em] text-white/40">Knowledge Feed</h3>
+            <div className="flex gap-1.5">
+              <span className="w-1 h-1 bg-green-500 rounded-full animate-pulse" />
+              <span className="text-[9px] font-mono text-white/20 uppercase">Synched</span>
+            </div>
           </div>
 
-          <div className="flex-grow space-y-6 overflow-y-auto no-scrollbar pr-2">
+          <div className="flex-grow space-y-8 overflow-y-auto no-scrollbar pr-4">
             {[
-              { type: 'insight', msg: 'Cross-entity verification successful for "Brussels Consensus".' },
-              { type: 'system', msg: 'Local node performance optimized for 4K semantic streams.' },
-              { type: 'query', msg: 'New relationship mapped: "Regulation" -> "Semantic Rights".' },
-              { type: 'insight', msg: 'Creator "Dr. Thorne" updated segment 04:50 (v3.2).' }
+              { type: 'insight', label: 'SEMANTIC_HIT', msg: 'Verified relationship: "Regulation" → "Semantic Rights" at node level.' },
+              { type: 'system', label: 'OPTIM_SYNC', msg: 'Local relay node in US-EAST-4 has optimized buffering for 4K streams.' },
+              { type: 'query', label: 'GRAPH_UPDATE', msg: 'New knowledge branch detected in cross-creator discovery module.' },
+              { type: 'insight', label: 'METRIC_AI', msg: 'Dr. Thorne updated segment 04:50 (Infrastructure Refactor v3.2).' },
+              { type: 'system', label: 'SECURITY', msg: 'End-to-end truth model verified by platform governance.' }
             ].map((feed, i) => (
-              <div key={i} className="space-y-2 group">
-                <div className="text-[8px] uppercase tracking-tighter text-white/20 group-hover:text-indigo-400 transition-colors">#{feed.type}</div>
-                <p className="text-xs text-white/60 leading-snug">{feed.msg}</p>
+              <div key={i} className="space-y-3 group border-l border-white/5 pl-4 hover:border-indigo-500 transition-colors">
+                <div className="text-[9px] font-mono text-indigo-400/50 group-hover:text-indigo-400 transition-colors">#{feed.label}</div>
+                <p className="text-xs text-white/60 leading-relaxed font-light">{feed.msg}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-8 pt-6 border-t border-white/5">
-            <div className="relative">
+          <div className="mt-10 pt-8 border-t border-white/5">
+            <div className="relative group">
               <input 
                 type="text" 
-                placeholder="Ask follow-up..." 
-                className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-xs outline-none focus:ring-1 focus:ring-indigo-500/50"
+                placeholder="Ask follow-up logic..." 
+                className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-xs outline-none focus:ring-1 focus:ring-indigo-500/50 group-hover:border-white/20 transition-all placeholder:text-white/10"
               />
-              <button className="absolute right-3 top-1/2 -translate-y-1/2 text-indigo-400 text-sm">◬</button>
+              <button className="absolute right-4 top-1/2 -translate-y-1/2 text-indigo-400 text-lg hover:scale-125 transition-transform">◬</button>
             </div>
           </div>
         </div>
 
-        {/* Related Nodes */}
-        <div className="space-y-4">
-          <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40 px-4">Relational Nodes</h3>
-          <div className="space-y-3">
+        {/* Related Semantic Modules */}
+        <div className="space-y-6 px-4">
+          <div className="flex justify-between items-end">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.4em] text-white/40">Relational Nodes</h3>
+            <span className="text-[10px] text-white/20 hover:text-white cursor-pointer transition-colors">Explore All</span>
+          </div>
+          <div className="space-y-4">
              {video.concepts.filter(c => c.id !== activeConcept?.id).slice(0, 3).map(c => (
-               <div key={c.id} className="p-4 rounded-2xl bg-white/5 border border-white/5 hover:bg-white/10 cursor-pointer transition-all" onClick={() => setCurrentTime(c.startTime)}>
-                 <div className="text-[8px] uppercase text-white/20 mb-1">{c.depth} Priority</div>
-                 <div className="text-xs font-bold">{c.label}</div>
+               <div key={c.id} className="p-5 rounded-3xl bg-white/[0.03] border border-white/5 hover:bg-white/[0.08] hover:border-indigo-500/20 cursor-pointer transition-all group" onClick={() => setCurrentTime(c.startTime)}>
+                 <div className="flex justify-between items-start mb-2">
+                    <span className="text-[9px] uppercase tracking-widest text-indigo-400 font-bold group-hover:italic transition-all">Node: {c.depth}</span>
+                    <span className="text-[9px] font-mono text-white/10">{c.startTime}s</span>
+                 </div>
+                 <div className="text-sm font-serif font-bold group-hover:text-indigo-300 transition-colors">{c.label}</div>
                </div>
              ))}
           </div>

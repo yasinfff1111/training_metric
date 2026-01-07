@@ -14,17 +14,17 @@ export const SemanticTimeline: React.FC<SemanticTimelineProps> = ({ duration, cu
   const getLeft = (c: Concept) => (c.startTime / duration) * 100;
 
   return (
-    <div className="relative h-12 w-full group">
-      {/* Background Track */}
-      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-1 bg-gray-100 rounded-full" />
+    <div className="relative h-14 w-full group select-none">
+      {/* Structural Track */}
+      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-0.5 bg-white/10 rounded-full" />
       
-      {/* Progress Track */}
+      {/* Active Progression */}
       <div 
-        className="absolute inset-y-0 top-1/2 -translate-y-1/2 h-1 bg-indigo-500 rounded-full transition-all duration-300" 
+        className="absolute inset-y-0 top-1/2 -translate-y-1/2 h-0.5 bg-indigo-500 shadow-[0_0_15px_rgba(99,102,241,0.6)] rounded-full transition-all duration-300 ease-out" 
         style={{ width: `${(currentTime / duration) * 100}%` }}
       />
 
-      {/* Concept Blocks */}
+      {/* Semantic Modules */}
       <div className="absolute inset-0 flex items-center">
         {concepts.map((concept) => {
           const isActive = currentTime >= concept.startTime && currentTime <= concept.endTime;
@@ -32,21 +32,23 @@ export const SemanticTimeline: React.FC<SemanticTimelineProps> = ({ duration, cu
             <button
               key={concept.id}
               onClick={() => onSeek(concept.startTime)}
-              className={`absolute h-8 transition-all flex flex-col items-center justify-center
-                ${isActive ? 'opacity-100' : 'opacity-30 group-hover:opacity-60'}
+              className={`absolute h-8 transition-all duration-500 flex flex-col items-center justify-center
+                ${isActive ? 'scale-105 z-10' : 'opacity-40 hover:opacity-100 hover:scale-105'}
               `}
               style={{
                 left: `${getLeft(concept)}%`,
                 width: `${getWidth(concept)}%`,
               }}
             >
-              <div className={`h-full w-full border-x-2 border-white bg-gray-900 rounded-sm flex items-center justify-center overflow-hidden px-1`}>
-                <span className="text-[10px] text-white truncate font-medium uppercase tracking-tighter">
+              <div className={`h-full w-full border-x-[1px] border-black bg-gradient-to-b from-white/10 to-transparent flex items-center justify-center overflow-hidden px-2 rounded-md
+                ${isActive ? 'border-indigo-500/50 bg-indigo-500/10' : ''}
+              `}>
+                <span className={`text-[9px] truncate font-bold uppercase tracking-tighter transition-colors ${isActive ? 'text-indigo-400' : 'text-white/40'}`}>
                   {concept.label}
                 </span>
               </div>
               {isActive && (
-                <div className="absolute -bottom-4 w-1 h-1 bg-indigo-500 rounded-full" />
+                <div className="absolute -bottom-5 w-1.5 h-1.5 bg-indigo-500 rounded-full shadow-[0_0_10px_rgba(99,102,241,1)]" />
               )}
             </button>
           );

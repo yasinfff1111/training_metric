@@ -16,8 +16,9 @@ export interface VideoAsset {
   duration: number;
   concepts: Concept[];
   status: 'active' | 'archived' | 'processing';
-  semanticDensity: number; // percentage 0-100
+  semanticDensity: number; 
   lastUpdate: string;
+  nodeLocation: string;
 }
 
 export enum AppRoute {
@@ -26,10 +27,10 @@ export enum AppRoute {
 }
 
 export enum StudioView {
-  NODES = 'nodes', // Content Library
-  ANALYTICS = 'analytics', // Dashboard
-  PLAYER = 'player', // Intelligence Interaction
-  GRAPH = 'graph' // Infrastructure/Settings
+  WORKSPACE = 'workspace',
+  REPOSITORY = 'repository',
+  LAB = 'lab',
+  INFRASTRUCTURE = 'infrastructure'
 }
 
 export interface AIResponse {
